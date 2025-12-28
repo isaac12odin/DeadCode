@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+// --- PALETA CORPORATIVA "ARASAKA" ---
+$c-bg: #050505;
+$c-surface: #0a0a0a;
+$c-border: rgba(255, 255, 255, 0.15);
+$c-border-hover: rgba(255, 255, 255, 0.6);
+$c-text-main: #ffffff;
+$c-text-muted: #888888;
+$c-accent: #00ff41; // Verde corporativo mínimo
+
+// Fuentes
+$font-sans: 'Manrope', sans-serif;
+$font-mono: 'JetBrains Mono', monospace;
+
+.container {
+  position: relative;
+  width: 100%;
+  padding: 8rem 2rem;
+  background-color: $c-bg;
+  color: $c-text-main;
+  overflow: hidden;
+}
+
+// Fondo de Grilla Técnica
+.gridLayer {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient($c-border 1px, transparent 1px),
+    linear-gradient(90deg, $c-border 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.contentWrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+// --- HEADER ---
+.header {
+  margin-bottom: 6rem;
+}
+
+.topBar {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $c-accent;
+  letter-spacing: 0.2em;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.mainTitle {
+  font-family: $font-sans;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1;
+  color: $c-text-main;
+}
+
+.headerDivider {
+  margin-top: 2rem;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, $c-text-main, transparent);
+  opacity: 0.2;
+}
+
+// --- ESTRATEGIA (Misión/Visión) ---
+.strategySection {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-bottom: 6rem;
+  
+  @media (min-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+.strategyCard {
+  background: transparent;
+  border-left: 1px solid $c-border;
+  padding-left: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardMeta {
+  font-family: $font-mono;
+  font-size: 0.8rem;
+  color: $c-text-muted;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  .line {
+    width: 40px;
+    height: 1px;
+    background: $c-border;
+  }
+}
+
+.cardContent {
+  h2 {
+    font-family: $font-sans;
+    font-size: 2rem;
+    font-weight: 600;
+    margin: 0 0 1rem 0;
+    letter-spacing: -0.02em;
+  }
+  
+  p {
+    font-family: $font-sans;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: $c-text-muted;
+    margin-bottom: 2rem;
+
+    .highlight {
+      color: $c-text-main;
+      font-weight: 600;
+    }
+  }
+}
+
+.rationaleBox {
+  margin-top: auto;
+  font-family: $font-mono;
+  font-size: 0.85rem;
+  color: rgba($c-accent, 0.9);
+  background: rgba($c-accent, 0.05);
+  padding: 1rem;
+  border: 1px solid rgba($c-accent, 0.2);
+  
+  .icon { font-weight: bold; margin-right: 8px; }
+}
+
+// --- VALORES GRID ---
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1.5rem;
+}
+
+.valueItem {
+  position: relative;
+  background: $c-surface;
+  border: 1px solid $c-border;
+  padding: 2.5rem 2rem;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    border-color: $c-border-hover;
+    background: lighten($c-surface, 2%);
+    transform: translateY(-2px);
+    
+    .techTitle { color: $c-accent; }
+    .cornerTopRight, .cornerBottomLeft { opacity: 1; }
+  }
+}
+
+.valHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid $c-border;
+  padding-bottom: 1rem;
+
+  .index {
+    font-family: $font-mono;
+    font-size: 1rem;
+    color: $c-text-muted;
+  }
+
+  .techTitle {
+    font-family: $font-sans;
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+    color: $c-text-main;
+    transition: color 0.3s;
+  }
+}
+
+.valBody {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+
+  p {
+    font-family: $font-sans;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #ccc;
+    margin-bottom: 2rem;
+  }
+}
+
+.valFooter {
+  margin-top: auto;
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $c-text-muted;
+  line-height: 1.4;
+
+  .label {
+    color: $c-text-main;
+    font-weight: 600;
+    margin-right: 5px;
+  }
+}
+
+// Bordes Decorativos "Tácticos"
+.cornerTopRight {
+  position: absolute;
+  top: -1px; right: -1px;
+  width: 10px; height: 10px;
+  border-top: 2px solid $c-accent;
+  border-right: 2px solid $c-accent;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.cornerBottomLeft {
+  position: absolute;
+  bottom: -1px; left: -1px;
+  width: 10px; height: 10px;
+  border-bottom: 2px solid $c-accent;
+  border-left: 2px solid $c-accent;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .container { padding: 4rem 1.5rem; }
+  .mainTitle { font-size: 2.5rem; }
+}

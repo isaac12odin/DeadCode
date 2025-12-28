@@ -1,0 +1,330 @@
+/* src/components/codeweb/builder/Builder.module.scss */
+
+.shell {
+  --bg: #0b1020;
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel2: rgba(255, 255, 255, 0.08);
+  --stroke: rgba(148, 163, 184, 0.22);
+  --stroke2: rgba(148, 163, 184, 0.14);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.72);
+  --muted2: rgba(255, 255, 255, 0.58);
+  --accent: rgba(59, 130, 246, 1);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  --shadow2: 0 12px 40px rgba(0, 0, 0, 0.22);
+
+  min-height: 100dvh;
+  width: 100%;
+  background: radial-gradient(1200px 700px at 20% -10%, rgba(59, 130, 246, 0.25), transparent 55%),
+    radial-gradient(900px 500px at 80% -10%, rgba(16, 185, 129, 0.12), transparent 50%),
+    linear-gradient(180deg, #070a14, #0b1020);
+  color: var(--text);
+}
+
+.layout {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid var(--stroke2);
+  background: rgba(7, 10, 20, 0.62);
+}
+
+.topbarInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.logoDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(59, 130, 246, 1), rgba(16, 185, 129, 1));
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.16);
+}
+
+.brandText {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subText {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-weight: 800;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.085);
+  border-color: rgba(148, 163, 184, 0.32);
+}
+
+.btn:active {
+  transform: translateY(0px);
+}
+
+.btnPrimary {
+  border-color: rgba(59, 130, 246, 0.55);
+  background: rgba(59, 130, 246, 0.18);
+}
+
+.btnPrimary:hover {
+  background: rgba(59, 130, 246, 0.24);
+}
+
+.btnDanger {
+  border-color: rgba(239, 68, 68, 0.6);
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.btnDanger:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.btnGhost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke2);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 320px 1fr 360px;
+  gap: 12px;
+  padding: 12px;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--stroke2);
+  border-radius: 18px;
+  box-shadow: var(--shadow2);
+  overflow: hidden;
+  min-height: 0;
+}
+
+.panelHeader {
+  padding: 12px 12px 10px 12px;
+  border-bottom: 1px solid var(--stroke2);
+  background: rgba(255, 255, 255, 0.035);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.panelTitle {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.panelHint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.panelBody {
+  padding: 12px;
+  min-height: 0;
+}
+
+.scroll {
+  overflow: auto;
+  max-height: calc(100dvh - 190px);
+  padding-right: 4px;
+}
+
+.scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+.scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.32);
+}
+
+.canvasWrap {
+  min-height: 0;
+}
+
+.canvasCard {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--stroke2);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  min-height: calc(100dvh - 190px);
+  display: flex;
+  flex-direction: column;
+}
+
+.canvasTop {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--stroke2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.canvasTitle {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.canvasMeta {
+  color: var(--muted);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke2);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.canvasInner {
+  background: #e5e7eb;
+  padding: 14px;
+  flex: 1;
+  overflow: auto;
+}
+
+.canvasPaper {
+  background: #ffffff;
+  border-radius: 18px;
+  min-height: 100%;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+/* Responsive: colapsa paneles a 1 columna */
+@media (max-width: 1100px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    border-radius: 16px;
+  }
+
+  .canvasCard {
+    min-height: 70dvh;
+  }
+
+  .scroll {
+    max-height: 52dvh;
+  }
+}
+
+/* Compact en pantallas muy pequeñas */
+@media (max-width: 520px) {
+  .topbarInner {
+    padding: 10px 10px;
+  }
+
+  .btn {
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .subText {
+    display: none;
+  }
+
+  .canvasInner {
+    padding: 10px;
+  }
+
+  .canvasPaper {
+    border-radius: 16px;
+  }
+}

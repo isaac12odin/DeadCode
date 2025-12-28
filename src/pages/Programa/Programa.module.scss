@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+// --- PALETA CORPORATIVA ---
+$c-bg: #030303;
+$c-surface: #0a0a0a;
+$c-text-main: #ffffff;
+$c-text-muted: #9aa3b2;
+$c-accent: #00ff41;
+$c-border: rgba(255, 255, 255, 0.12);
+
+$font-sans: 'Manrope', sans-serif;
+$font-mono: 'JetBrains Mono', monospace;
+
+.wrapper {
+  min-height: 100dvh;
+  background: $c-bg;
+  color: $c-text-main;
+  font-family: $font-sans;
+  position: relative;
+  overflow: hidden;
+}
+
+.gridLayer {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient($c-border 1px, transparent 1px),
+    linear-gradient(90deg, $c-border 1px, transparent 1px);
+  background-size: 90px 90px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+/**
+ * CLAVE:
+ * - sin max-width 1000 que aplasta el IDE
+ * - layout tipo app: header + workbench (1fr)
+ */
+.mainContent {
+  position: relative;
+  z-index: 10;
+
+  width: min(1800px, 100%);
+  margin: 0 auto;
+
+  padding: 16px clamp(12px, 2vw, 28px);
+  height: 100dvh;
+
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 14px;
+
+  min-height: 0; // importantísimo para hijos con overflow
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(3,3,3,0.72);
+  backdrop-filter: blur(10px);
+
+  border-radius: 18px;
+  padding: 12px 14px;
+}
+
+.metaRow {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: rgba(0, 255, 65, 0.85);
+  letter-spacing: 0.18em;
+  display: flex;
+  justify-content: space-between;
+  opacity: 0.85;
+}
+
+.headerRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-top: 10px;
+
+  @media (min-width: 720px) {
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+  }
+}
+
+.bigTitle {
+  margin: 0;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.2rem, 2.4vw, 1.9rem);
+  line-height: 1.05;
+}
+
+.hint {
+  font-family: $font-mono;
+  font-size: 0.8rem;
+  color: rgba(154, 163, 178, 0.85);
+  white-space: nowrap;
+}
+
+.workbench {
+  min-height: 0;
+  border-radius: 18px;
+  overflow: hidden;
+
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(10, 10, 10, 0.50);
+
+  box-shadow:
+    0 30px 90px rgba(0,0,0,0.65),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.codeweb {
+  height: 100%;
+  min-height: 0;
+}

@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+$c-primary: #00ff41; // Verde Matrix
+$c-bg-glass: rgba(0, 15, 0, 0.95);
+$c-accent: #ccff00;
+
+.hamburger {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 1000; // Por encima de todo
+  width: 50px;
+  height: 50px;
+  background: rgba(0,0,0,0.8);
+  border: 1px solid $c-primary;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+
+  &:hover {
+    background: rgba($c-primary, 0.1);
+    box-shadow: 0 0 15px $c-primary;
+    gap: 8px; // Se expande al hover
+  }
+
+  // Líneas del icono
+  .lineTop, .lineMid, .lineBot {
+    width: 24px;
+    height: 2px;
+    background: $c-primary;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  }
+
+  // Estado Activo (Se convierte en X)
+  &.active {
+    border-color: $c-accent;
+    .lineTop { transform: translateY(8px) rotate(45deg); background: $c-accent; }
+    .lineMid { opacity: 0; transform: translateX(10px); } // Desaparece hacia un lado
+    .lineBot { transform: translateY(-8px) rotate(-45deg); background: $c-accent; }
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 998;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(320px, 85vw);
+  height: 100dvh;
+  background: $c-bg-glass;
+  border-left: 2px solid $c-primary;
+  z-index: 999;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 50px rgba(0,0,0,0.8);
+  font-family: 'Share Tech Mono', monospace;
+  overflow: hidden;
+
+  // Rejilla de fondo decorativa
+  .decorationGrid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: 
+      linear-gradient(rgba($c-primary, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba($c-primary, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+  }
+}
+
+.header {
+  margin-top: 4rem; // Espacio para la X de cerrar
+  margin-bottom: 3rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba($c-primary, 0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .headerTitle {
+    color: rgba($c-primary, 0.7);
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+  }
+
+  .statusDot {
+    width: 8px; height: 8px;
+    background: $c-primary;
+    border-radius: 50%;
+    box-shadow: 0 0 10px $c-primary;
+    animation: blink 2s infinite;
+  }
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.linkBtn {
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: 1.2rem;
+  color: #fff;
+  cursor: pointer;
+  padding: 10px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+
+  .brackets {
+    color: $c-primary;
+    opacity: 0; // Invisibles por defecto
+    transform: translateX(10px);
+    transition: all 0.3s ease;
+  }
+
+  .text {
+    margin: 0 5px;
+    transition: letter-spacing 0.3s ease;
+  }
+
+  // Efecto Hover Agresivo
+  &:hover {
+    background: rgba($c-primary, 0.1);
+    
+    .brackets {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    .text {
+      color: $c-primary;
+      letter-spacing: 2px;
+      text-shadow: 0 0 8px $c-primary;
+    }
+  }
+
+  // Estado Activo (Ruta actual)
+  &.linkActive {
+    border-right: 4px solid $c-primary;
+    background: linear-gradient(90deg, transparent, rgba($c-primary, 0.1));
+    .text { color: $c-primary; text-shadow: 0 0 10px $c-primary; }
+    .brackets { opacity: 1; }
+  }
+}
+
+.footer {
+  margin-top: auto;
+  font-size: 0.7rem;
+  color: rgba($c-primary, 0.4);
+  line-height: 1.5;
+  border-top: 1px dashed rgba($c-primary, 0.2);
+  padding-top: 1rem;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
